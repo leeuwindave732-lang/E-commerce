@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - LUXEFASHION</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="top-bar">
+        <p>Sign up and get 20% off your first order. <a href="#" class="top-bar-link">Sign Up Now</a></p>
+      </div>
+      <div class="main-nav">
+        <div class="logo">LUXEFASHION</div>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Shop</a>
+          <a href="products.html" class="nav-link">On Sale</a>
+          <a href="products.html" class="nav-link">New Arrivals</a>
+          <a href="products.html" class="nav-link">Brands</a>
+        </div>
+        <div class="nav-right">
+          <div class="search-bar">
+            <input type="text" placeholder="Search for products..." id="search-input">
+            <button class="search-btn">🔍</button>
+          </div>
+          <div class="auth-buttons">
+            <button class="btn btn--outline btn--sm" onclick="showLoginModal()">Login</button>
+            <button class="btn btn--primary btn--sm" onclick="showSignupModal()">Sign Up</button>
+          </div>
+          <div class="user-icon">👤</div>
+          <div class="cart-icon" onclick="window.location.href='cart.html'">
+            <span>🛒</span>
+            <span class="cart-count" id="cart-count">0</span>
+          </div>
+          <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <a href="products.html">Collections</a> / <span id="breadcrumb-current">Product</span>
+    </div>
+
+    <section class="product-details-section">
+      <div class="product-gallery" id="product-gallery">
+        <!-- Product images will be loaded here -->
+      </div>
+
+      <div class="product-info" id="product-info">
+        <!-- Product information will be loaded here -->
+      </div>
+    </section>
+
+    <section class="customer-reviews">
+      <h2>Customer Reviews</h2>
+      <div class="reviews-container" id="reviews-container">
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-stars">★★★★★</div>
+            <div class="review-author">Sarah M.</div>
+          </div>
+          <p class="review-text">Absolutely love this piece! The quality is outstanding and it fits perfectly. Highly recommend!</p>
+          <div class="review-date">2 weeks ago</div>
+        </div>
+
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-stars">★★★★☆</div>
+            <div class="review-author">John D.</div>
+          </div>
+          <p class="review-text">Great design and comfortable to wear. Fast shipping and excellent customer service.</p>
+          <div class="review-date">1 month ago</div>
+        </div>
+
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-stars">★★★★★</div>
+            <div class="review-author">Emma L.</div>
+          </div>
+          <p class="review-text">This is my third purchase from LuxeFashion. Never disappoints - always high quality and stylish.</p>
+          <div class="review-date">3 weeks ago</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-products">
+      <h2>You Might Also Like</h2>
+      <div class="related-grid" id="related-products">
+        <!-- Related products will be loaded here -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>LuxeFashion</h3>
+        <p>Where luxury meets sophistication in every detail.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Discover</h4>
+        <a href="index.html">Home</a>
+        <a href="products.html">Collections</a>
+        <a href="cart.html">Cart</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+      <div class="footer-section">
+        <h4>Concierge</h4>
+        <a href="#">Personal Styling</a>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">Care Instructions</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-section">
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 LuxeFashion. Crafted with excellence.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

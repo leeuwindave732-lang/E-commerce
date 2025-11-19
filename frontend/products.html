@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections - LUXEFASHION</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="top-bar">
+        <p>Sign up and get 20% off your first order. <a href="#" class="top-bar-link">Sign Up Now</a></p>
+      </div>
+      <div class="main-nav">
+        <div class="logo">LUXEFASHION</div>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Shop</a>
+          <a href="products.html" class="nav-link active">On Sale</a>
+          <a href="products.html" class="nav-link">New Arrivals</a>
+          <a href="products.html" class="nav-link">Brands</a>
+        </div>
+        <div class="nav-right">
+          <div class="search-bar">
+            <input type="text" placeholder="Search for products..." id="search-input">
+            <button class="search-btn">🔍</button>
+          </div>
+          <div class="auth-buttons">
+            <button class="btn btn--outline btn--sm" onclick="showLoginModal()">Login</button>
+            <button class="btn btn--primary btn--sm" onclick="showSignupModal()">Sign Up</button>
+          </div>
+          <div class="user-icon">👤</div>
+          <div class="cart-icon" onclick="window.location.href='cart.html'">
+            <span>🛒</span>
+            <span class="cart-count" id="cart-count">0</span>
+          </div>
+          <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="products-section" id="on-sale-section">
+      <div class="products-container">
+        <aside class="filters-sidebar">
+          <div class="filter-group">
+            <h3>Price Range</h3>
+            <div class="price-slider">
+              <input type="range" id="min-price" min="0" max="500" value="0" step="10">
+              <input type="range" id="max-price" min="0" max="500" value="500" step="10">
+              <div class="price-display">
+                <span id="min-price-display">$0</span> - <span id="max-price-display">$500</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Colors</h3>
+            <div class="color-options">
+              <button class="color-circle" data-color="black" style="background-color: #000;"></button>
+              <button class="color-circle" data-color="white" style="background-color: #fff; border: 1px solid #ccc;"></button>
+              <button class="color-circle" data-color="red" style="background-color: #ff0000;"></button>
+              <button class="color-circle" data-color="blue" style="background-color: #0000ff;"></button>
+              <button class="color-circle" data-color="green" style="background-color: #008000;"></button>
+              <button class="color-circle" data-color="yellow" style="background-color: #ffff00;"></button>
+              <button class="color-circle" data-color="purple" style="background-color: #800080;"></button>
+              <button class="color-circle" data-color="gray" style="background-color: #808080;"></button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Size</h3>
+            <div class="size-options">
+              <button class="size-btn" data-size="S">S</button>
+              <button class="size-btn" data-size="M">M</button>
+              <button class="size-btn" data-size="L">L</button>
+              <button class="size-btn" data-size="XL">XL</button>
+              <button class="size-btn" data-size="XXL">XXL</button>
+            </div>
+          </div>
+
+          <button class="btn btn--secondary btn--md" onclick="clearFilters()">Clear Filters</button>
+        </aside>
+
+        <div class="products-content">
+          <h1>On Sale</h1>
+          <div class="product-grid" id="products-grid">
+            <div class="loading-spinner" id="loading-spinner">
+              <div class="spinner"></div>
+              <p>Loading exquisite pieces...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="new-arrivals-section" style="display: none;">
+      <h1>New Arrivals</h1>
+      <div class="product-grid" id="new-arrivals-grid">
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Loading new arrivals...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="brands-section" style="display: none;">
+      <h1>Brands</h1>
+      <div class="brand-filter">
+        <button class="btn btn--outline btn--sm brand-btn active" data-brand="all">All Brands</button>
+        <button class="btn btn--outline btn--sm brand-btn" data-brand="VERSACE">VERSACE</button>
+        <button class="btn btn--outline btn--sm brand-btn" data-brand="ZARA">ZARA</button>
+        <button class="btn btn--outline btn--sm brand-btn" data-brand="GUCCI">GUCCI</button>
+        <button class="btn btn--outline btn--sm brand-btn" data-brand="PRADA">PRADA</button>
+        <button class="btn btn--outline btn--sm brand-btn" data-brand="Calvin Klein">Calvin Klein</button>
+      </div>
+      <div class="product-grid" id="brands-grid">
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Loading brands...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>LuxeFashion</h3>
+        <p>Where luxury meets sophistication in every detail.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Discover</h4>
+        <a href="index.html">Home</a>
+        <a href="products.html">Collections</a>
+        <a href="cart.html">Cart</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+      <div class="footer-section">
+        <h4>Concierge</h4>
+        <a href="#">Personal Styling</a>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">Care Instructions</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-section">
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 LuxeFashion. Crafted with excellence.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation logic for sections
+    document.addEventListener('DOMContentLoaded', function() {
+      const navLinks = document.querySelectorAll('.nav-links .nav-link');
+      const sections = {
+        'On Sale': document.getElementById('on-sale-section'),
+        'New Arrivals': document.getElementById('new-arrivals-section'),
+        'Brands': document.getElementById('brands-section')
+      };
+
+      // Check URL parameters to show appropriate section on load
+      const urlParams = new URLSearchParams(window.location.search);
+      const hasBrand = urlParams.has('brand');
+      const hasSearch = urlParams.has('search');
+      const hasCategory = urlParams.has('category');
+
+      let defaultSection = 'On Sale'; // default
+      if (hasBrand) {
+        defaultSection = 'Brands';
+      } else if (hasSearch || hasCategory) {
+        defaultSection = 'On Sale'; // or whatever makes sense
+      }
+
+      // Update section title based on parameters
+      if (hasSearch) {
+        const h1 = document.querySelector('#on-sale-section h1');
+        h1.textContent = `Search Results for "${urlParams.get('search')}"`;
+      } else if (hasCategory) {
+        const h1 = document.querySelector('#on-sale-section h1');
+        h1.textContent = `Products in ${urlParams.get('category')}`;
+      }
+
+      // Show default section
+      Object.values(sections).forEach(section => section.style.display = 'none');
+      if (sections[defaultSection]) {
+        sections[defaultSection].style.display = 'block';
+        navLinks.forEach(l => l.classList.remove('active'));
+        navLinks.forEach(link => {
+          if (link.textContent.trim() === defaultSection) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const sectionName = this.textContent.trim();
+          if (sections[sectionName]) {
+            e.preventDefault();
+            // Hide all sections
+            Object.values(sections).forEach(section => section.style.display = 'none');
+            // Show selected section
+            sections[sectionName].style.display = 'block';
+            // Update active link
+            navLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+          }
+          // If not a section, allow default navigation (e.g., Shop link to index.html)
+        });
+      });
+    });
+  </script>
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

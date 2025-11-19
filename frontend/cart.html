@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - LUXEFASHION</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="top-bar">
+        <p>Sign up and get 20% off your first order. <a href="#" class="top-bar-link">Sign Up Now</a></p>
+      </div>
+      <div class="main-nav">
+        <div class="logo">LUXEFASHION</div>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Shop</a>
+          <a href="products.html" class="nav-link">On Sale</a>
+          <a href="products.html" class="nav-link">New Arrivals</a>
+          <a href="products.html" class="nav-link">Brands</a>
+        </div>
+        <div class="nav-right">
+          <div class="search-bar">
+            <input type="text" placeholder="Search for products..." id="search-input">
+            <button class="search-btn">🔍</button>
+          </div>
+          <div class="auth-buttons">
+            <button class="btn btn--outline btn--sm" onclick="showLoginModal()">Login</button>
+            <button class="btn btn--primary btn--sm" onclick="showSignupModal()">Sign Up</button>
+          </div>
+          <div class="user-icon">👤</div>
+          <div class="cart-icon" onclick="window.location.href='cart.html'">
+            <span>🛒</span>
+            <span class="cart-count" id="cart-count">0</span>
+          </div>
+          <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <span>Shopping Cart</span>
+    </div>
+
+    <section class="cart-section">
+      <h1>Your Luxury Selection</h1>
+
+      <div class="cart-container">
+        <div class="cart-items-section">
+          <div class="cart-items" id="cart-items">
+            <!-- Cart items will be loaded here -->
+          </div>
+        </div>
+
+        <div class="cart-sidebar">
+          <div class="order-summary" id="cart-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Discount</span>
+              <span id="discount">-$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Fee</span>
+              <span id="delivery-fee">$0.00</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total-row">
+              <span>Total</span>
+              <span id="total">$0.00</span>
+            </div>
+            <button class="btn btn--primary btn--lg checkout-btn" onclick="window.location.href='checkout.html'">
+              Go to Checkout
+            </button>
+            <div class="checkout-benefits">
+              <div class="benefit">🔒 Secure Checkout</div>
+              <div class="benefit">🚚 Free Shipping on $100+</div>
+              <div class="benefit">↩️ 30-Day Returns</div>
+            </div>
+          </div>
+
+          <div class="cart-actions">
+            <button class="btn btn--secondary btn--md" onclick="window.location.href='products.html'">
+              Continue Shopping
+            </button>
+            <button class="btn btn--danger btn--md" onclick="clearCart()">
+              Clear Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wishlist-preview" id="wishlist-preview" style="display: none;">
+      <h2>Items from Your Wishlist</h2>
+      <div class="wishlist-items" id="wishlist-items">
+        <!-- Wishlist items will be loaded here -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>LuxeFashion</h3>
+        <p>Where luxury meets sophistication in every detail.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Discover</h4>
+        <a href="index.html">Home</a>
+        <a href="products.html">Collections</a>
+        <a href="cart.html">Cart</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+      <div class="footer-section">
+        <h4>Concierge</h4>
+        <a href="#">Personal Styling</a>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">Care Instructions</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-section">
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 LuxeFashion. Crafted with excellence.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
